@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodeli - Documentation</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f9f9f9;
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+            margin-top: 24px;
+        }
+        h1 {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            border-bottom: 1px solid #bdc3c7;
+            padding-bottom: 5px;
+        }
+        pre {
+            background: #2d2d2d;
+            color: red;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        code {
+            background: #ecf0f1;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        th {
+            background: #3498db;
+            color: white;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .note {
+            background: #fff3cd;
+            border-left: 6px solid #ffc107;
+            padding: 12px 18px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🍔 Foodeli - Food Delivery Website Documentation</h1>
+
+        <h2>📋 Table of Contents</h2>
+        <ul>
+            <li><a href="#project-overview">Project Overview</a></li>
+            <li><a href="#tech-stack">Tech Stack</a></li>
+            <li><a href="#folder-structure">Folder Structure</a></li>
+            <li><a href="#backend-documentation">Backend Documentation</a></li>
+            <li><a href="#frontend-documentation">Frontend Documentation</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#deployment-guide">Deployment Guide</a></li>
+            <li><a href="#troubleshooting">Troubleshooting</a></li>
+        </ul>
+
+        <h2 id="project-overview">🚀 Project Overview</h2>
+        <p><strong>Foodeli</strong> is a full-stack food delivery web application that allows users to browse food products, view details, add to cart/favourites, and place orders. It uses React.js frontend, Node.js/Express backend, and MongoDB database.</p>
+
+        <h2 id="tech-stack">💻 Tech Stack</h2>
+        <h3>Frontend</h3>
+        <ul>
+            <li><strong>React.js</strong> (v18)</li>
+            <li><strong>React Router DOM</strong> (v6)</li>
+            <li><strong>Styled Components</strong></li>
+            <li><strong>Material-UI (MUI)</strong></li>
+            <li><strong>Redux Toolkit</strong> + Redux Persist</li>
+            <li><strong>Axios</strong></li>
+        </ul>
+        <h3>Backend</h3>
+        <ul>
+            <li><strong>Node.js</strong> + <strong>Express.js</strong></li>
+            <li><strong>MongoDB</strong> + <strong>Mongoose</strong></li>
+            <li><strong>JWT</strong> (jsonwebtoken)</li>
+            <li><strong>bcrypt</strong></li>
+            <li><strong>CORS</strong></li>
+        </ul>
+
+        <h2 id="folder-structure">📁 Folder Structure</h2>
+        <pre>
+Food Delivery website/
+├── client/                 # Frontend React app
+│   ├── public/
+│   │   ├── burger.jpg
+│   │   ├── pizza.jpg
+│   │   ├── beverage.jpg
+│   │   ├── Dessert.jpg
+│   │   ├── Noodles.jpg
+│   │   └── Salad.jpg
+│   │   └── Sushi.jpg
+│   │   └── sandwich.jpg
+│   │   └── Tocos.jpg
+│   │   └── Pasta.jpg
+│   └── src/
+│       ├── Api/            # API service functions
+│       │   └── index.js
+│       ├── component/      # Reusable components
+│       │   ├── card/
+│       │   │   ├── ProductCategoryCard.jsx
+│       │   │   └── ProductsCard.jsx
+│       │   ├── Button.jsx
+│       │   ├── navbar.jsx
+│       │   ├── SignIn.jsx
+│       │   ├── SignUp.jsx
+│       │   └── TextInput.jsx
+│       ├── pages/          # Page components
+│       │   ├── Authentication.jsx
+│       │   ├── Cart.jsx
+│       │   ├── favourites.jsx
+│       │   ├── FoodDetails.jsx
+│       │   ├── Foodlisting.jsx
+│       │   ├── Home.jsx
+│       │   ├── Order.jsx
+│       │   └── ProductDetails.jsx
+│       ├── redux/          # Redux state management
+│       │   ├── reducers/
+│       │   │   ├── SnackbarSlice.js
+│       │   │   └── UserSlice.js
+│       │   └── store.js
+│       ├── utils/          # Utilities
+│       │   ├── data.js
+│       │   ├── images/
+│       │   └── Themes.js
+│       ├── App.js
+│       └── index.js
+├── server/                  # Backend Node.js app
+│   ├── controllers/
+│   │   ├── Food.js
+│   │   └── User.js
+│   ├── middleware/
+│   │   └── verifyUser.js
+│   ├── models/
+│   │   ├── Food.js
+│   │   ├── Order.js
+│   │   └── User.js
+│   ├── routes/
+│   │   ├── Food.js
+│   │   └── User.js
+│   ├── .env
+│   ├── error.js
+│   └── index.js
+        </pre>
+
+        <h2 id="backend-documentation">🔧 Backend Documentation</h2>
+        <h3>Setup & Installation</h3>
+        <pre><code>cd server
+npm install
+npm start   # or npm run dev</code></pre>
+
+        <h3>Environment Variables (.env)</h3>
+        <pre><code>MONGO_URL=mongodb+srv://&lt;username&gt;:&lt;password&gt;@cluster.mongodb.net/&lt;dbname&gt;
+JWT_SECRET=your_super_secret_key_here</code></pre>
+
+        <h3>API Endpoints (Base URL: http://localhost:8080/api)</h3>
+        <h4>Authentication</h4>
+        <table>
+            <tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Body</th></tr>
+            <tr><td>POST</td><td>/user/signup</td><td>Register</td><td>{ name, email, password, img? }</td></tr>
+            <tr><td>POST</td><td>/user/signin</td><td>Login</td><td>{ email, password }</td></tr>
+        </table>
+
+        <h4>Food Products</h4>
+        <table>
+            <tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Params/Body</th></tr>
+            <tr><td>POST</td><td>/food/add</td><td>Add multiple products</td><td>Array of product objects</td></tr>
+            <tr><td>GET</td><td>/food</td><td>Get all (with filters)</td><td>Query: category, minPrice, maxPrice</td></tr>
+            <tr><td>GET</td><td>/food/:id</td><td>Get single product</td><td>-</td></tr>
+            <tr><td>DELETE</td><td>/food/delete-all</td><td>Delete all products</td><td>- (protected)</td></tr>
+            <tr><td>DELETE</td><td>/food/delete/:id</td><td>Delete by ID</td><td>- (protected)</td></tr>
+        </table>
+
+        <h4>Cart (require Bearer Token)</h4>
+        <table>
+            <tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Body</th></tr>
+            <tr><td>GET</td><td>/user/cart</td><td>Get cart items</td><td>-</td></tr>
+            <tr><td>POST</td><td>/user/cart</td><td>Add item</td><td>{ productId, quantity }</td></tr>
+            <tr><td>PATCH</td><td>/user/cart</td><td>Update/remove</td><td>{ productId, quantity? }</td></tr>
+        </table>
+
+        <h4>Favourites (require Bearer Token)</h4>
+        <table>
+            <tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Body</th></tr>
+            <tr><td>GET</td><td>/user/favourite</td><td>Get favourites</td><td>-</td></tr>
+            <tr><td>POST</td><td>/user/favourite</td><td>Add to favourites</td><td>{ productId }</td></tr>
+            <tr><td>PATCH</td><td>/user/favourite</td><td>Remove from favourites</td><td>{ productId }</td></tr>
+        </table>
+
+        <h4>Orders (require Bearer Token)</h4>
+        <table>
+            <tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Body</th></tr>
+            <tr><td>POST</td><td>/user/order</td><td>Place order</td><td>{ products, address, totalAmount }</td></tr>
+            <tr><td>GET</td><td>/user/order</td><td>Get user orders</td><td>-</td></tr>
+        </table>
+
+        <h3>Database Models</h3>
+        <h4>Food Model</h4>
+        <pre><code>{
+  name: String (required),
+  desc: String (required),
+  img: String,
+  price: { org: Number, mrp: Number, off: Number },
+  category: [String],
+  ingredients: [String] (required)
+}</code></pre>
+
+        <h4>User Model</h4>
+        <pre><code>{
+  name: String (required),
+  email: String (required, unique),
+  password: String (required),
+  img: String,
+  favourites: [{ type: ObjectId, ref: "Food" }],
+  orders: [{ type: ObjectId, ref: "Order" }],
+  cart: [{ product: { type: ObjectId, ref: "Food" }, quantity: Number }]
+}</code></pre>
+
+        <h4>Order Model</h4>
+        <pre><code>{
+  total_amount: Number (required),
+  address: String (required),
+  status: String (default: "Payment Done"),
+  user: { type: ObjectId, ref: "User" },
+  products: [{ product: { type: ObjectId, ref: "Food" }, quantity: Number }]
+}</code></pre>
+
+        <h2 id="frontend-documentation">🎨 Frontend Documentation</h2>
+        <h3>Setup & Installation</h3>
+        <pre><code>cd client
+npm install
+npm start   # runs on http://localhost:3000</code></pre>
+
+        <h3>Key Components</h3>
+        <ul>
+            <li><strong>Button</strong> – Reusable button with loading, outlined variant.</li>
+            <li><strong>TextInput</strong> – Input field with label, error, password toggle.</li>
+            <li><strong>Navbar</strong> – Main navigation with mobile menu.</li>
+            <li><strong>ProductCategoryCard</strong> – Category card.</li>
+            <li><strong>ProductsCard</strong> – Product card with favourite/cart actions.</li>
+        </ul>
+
+        <h3>Pages</h3>
+        <ul>
+            <li><strong>Home</strong> – Landing page with categories and popular products.</li>
+            <li><strong>FoodListing</strong> – Product list with price/category filters.</li>
+            <li><strong>FoodDetails</strong> – Single product details.</li>
+            <li><strong>Cart</strong> – Shopping cart with quantity controls.</li>
+            <li><strong>Favourites</strong> – User's favourite products.</li>
+            <li><strong>Authentication</strong> – Login/signup modal.</li>
+            <li><strong>Order</strong> – Order history.</li>
+        </ul>
+
+        <h3>State Management (Redux)</h3>
+        <ul>
+            <li><strong>User Slice</strong> – Stores currentUser, login/logout actions.</li>
+            <li><strong>Snackbar Slice</strong> – Controls global snackbar notifications.</li>
+        </ul>
+
+        <h3>API Integration (Api/index.js)</h3>
+        <pre><code>const API = axios.create({ baseURL: "http://localhost:8080/api" });
+
+export const UserSignUp = (data) => API.post("/user/signup", data);
+export const UserSignIn = (data) => API.post("/user/signin", data);
+export const getAllProducts = (filter) => API.get("/food", { params: filter });
+export const getProductDetails = (id) => API.get(`/food/${id}`);
+// ... cart, favourite, order functions (require token in headers)</code></pre>
+
+        <h3>Image Helper</h3>
+        <pre><code>const getImageUrl = (img) => {
+  if (!img) return '/placeholder.jpg';
+  if (img.startsWith('http')) return img;
+  if (img.startsWith('/uploads')) return `http://localhost:8080${img}`;
+  return `/${img}`; // looks in public folder
+};</code></pre>
+
+        <h2 id="features">✨ Features</h2>
+        <ul>
+            <li>✅ User authentication (signup/login) with JWT</li>
+            <li>✅ Browse products with filters (price, category)</li>
+            <li>✅ Product details page with ingredients</li>
+            <li>✅ Add to cart with quantity management</li>
+            <li>✅ Add to favourites</li>
+            <li>✅ Responsive design (mobile friendly)</li>
+            <li>✅ Shopping cart with subtotal calculation</li>
+            <li>✅ Order placement with delivery details</li>
+            <li>✅ Persistent login via Redux Persist</li>
+        </ul>
+
+        <h2 id="deployment-guide">🌐 Deployment Guide</h2>
+        <h3>Backend (Render/Heroku)</h3>
+        <ol>
+            <li>Push code to GitHub.</li>
+            <li>Create new Web Service, connect repo.</li>
+            <li>Set environment variables: <code>MONGO_URL</code>, <code>JWT_SECRET</code>.</li>
+            <li>Build: <code>npm install</code>, Start: <code>node index.js</code>.</li>
+        </ol>
+        <h3>Frontend (Vercel/Netlify)</h3>
+        <ol>
+            <li>Update API baseURL in <code>Api/index.js</code> to production backend URL.</li>
+            <li>Run <code>npm run build</code>.</li>
+            <li>Deploy the <code>build</code> folder.</li>
+        </ol>
+
+        <h2 id="troubleshooting">🔍 Troubleshooting</h2>
+        <table>
+            <tr><th>Issue</th><th>Solution</th></tr>
+            <tr><td>Products not showing</td><td>Check MongoDB connection, verify data in <code>food</code> collection.</td></tr>
+            <tr><td>Cart empty after adding</td><td>Ensure user is logged in (token in localStorage).</td></tr>
+            <tr><td>Images not loading</td><td>Place images in <code>public</code> folder or use full URLs.</td></tr>
+            <tr><td>Styled-components console errors</td><td>Use transient props (<code>$</code> prefix) for custom props.</td></tr>
+            <tr><td>API CORS errors</td><td>Check backend CORS configuration.</td></tr>
+        </table>
+
+        <div class="note">
+            <strong>Note:</strong> For styled-components, always prefix custom props with <code>$</code> to avoid DOM warnings.<br>
+            Example: <code>&lt;Card $active={true} /&gt;</code> and <code>${({ $active }) => ...}</code>
+        </div>
+
+        <hr>
+        <p><strong>Documentation Version:</strong> 1.0.0 | <strong>Last Updated:</strong> March 2026</p>
+    </div>
+</body>
+</html>
